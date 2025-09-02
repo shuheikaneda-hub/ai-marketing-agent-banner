@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Copy Generator Pro - 広告コピー自動生成ツール</title>
+    <title>広告バナーコンテンツ生成ツール | Banner Content Generator</title>
     <style>
         * {
             margin: 0;
@@ -12,35 +12,36 @@
         }
         
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-light: #dbeafe;
-            --secondary: #7c3aed;
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #e0e7ff;
+            --secondary: #ec4899;
             --success: #10b981;
             --danger: #ef4444;
             --warning: #f59e0b;
-            --dark: #111827;
-            --gray-900: #1f2937;
-            --gray-700: #374151;
-            --gray-500: #6b7280;
-            --gray-400: #9ca3af;
-            --gray-300: #d1d5db;
-            --gray-200: #e5e7eb;
-            --gray-100: #f3f4f6;
-            --gray-50: #f9fafb;
+            --dark: #1e293b;
+            --gray-900: #334155;
+            --gray-700: #475569;
+            --gray-500: #64748b;
+            --gray-400: #94a3b8;
+            --gray-300: #cbd5e1;
+            --gray-200: #e2e8f0;
+            --gray-100: #f1f5f9;
+            --gray-50: #f8fafc;
             --white: #ffffff;
             --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
             --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
             --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
             --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
             --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-            --radius: 0.75rem;
-            --radius-lg: 1rem;
+            --radius: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
         }
         
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
-            background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
             min-height: 100vh;
             color: var(--dark);
             line-height: 1.6;
@@ -50,16 +51,12 @@
         .header {
             background: var(--white);
             border-bottom: 1px solid var(--gray-200);
-            padding: 1.5rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            box-shadow: var(--shadow-sm);
         }
         
         .header-container {
-            max-width: 1280px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 0 2rem;
             display: flex;
@@ -68,52 +65,32 @@
         }
         
         .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--dark);
-        }
-        
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-        }
-        
-        .header-badge {
-            background: var(--primary-light);
-            color: var(--primary);
-            padding: 0.25rem 0.75rem;
-            border-radius: 100px;
-            font-size: 0.875rem;
-            font-weight: 600;
+            gap: 0.5rem;
         }
         
         /* メインコンテナ */
         .container {
-            max-width: 1280px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 2rem;
         }
         
-        /* フォームレイアウト */
-        .form-grid {
+        /* グリッドレイアウト */
+        .grid-layout {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 1.5fr;
             gap: 2rem;
-            margin-bottom: 2rem;
         }
         
         @media (max-width: 1024px) {
-            .form-grid {
+            .grid-layout {
                 grid-template-columns: 1fr;
             }
         }
@@ -121,40 +98,18 @@
         /* カード */
         .card {
             background: var(--white);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            transition: box-shadow 0.3s ease;
-        }
-        
-        .card:hover {
+            border-radius: var(--radius-xl);
             box-shadow: var(--shadow-lg);
+            overflow: hidden;
         }
         
         .card-header {
             padding: 1.5rem;
-            background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+            background: linear-gradient(135deg, #6366f115 0%, #8b5cf615 100%);
             border-bottom: 1px solid var(--gray-200);
-        }
-        
-        .card-title {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--dark);
-        }
-        
-        .card-icon {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-900);
         }
         
         .card-body {
@@ -167,51 +122,32 @@
         }
         
         .form-label {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            display: block;
             font-weight: 600;
-            color: var(--gray-900);
+            color: var(--gray-700);
             margin-bottom: 0.5rem;
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.025em;
+            font-size: 0.9rem;
         }
         
         .required {
             color: var(--danger);
-            font-size: 1rem;
-        }
-        
-        .recommended {
-            background: var(--warning);
-            color: var(--white);
-            padding: 0.125rem 0.375rem;
-            border-radius: 4px;
-            font-size: 0.625rem;
-            font-weight: 600;
-            text-transform: uppercase;
         }
         
         .optional {
-            background: var(--gray-400);
-            color: var(--white);
-            padding: 0.125rem 0.375rem;
-            border-radius: 4px;
-            font-size: 0.625rem;
-            font-weight: 600;
-            text-transform: uppercase;
+            color: var(--gray-500);
+            font-weight: normal;
+            font-size: 0.875rem;
         }
         
         .form-input,
         .form-textarea,
         .form-select {
             width: 100%;
-            padding: 0.75rem 1rem;
+            padding: 0.75rem;
             border: 2px solid var(--gray-200);
             border-radius: var(--radius);
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
+            font-size: 1rem;
+            transition: all 0.2s;
             background: var(--white);
         }
         
@@ -220,7 +156,7 @@
         .form-select:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
         }
         
         .form-textarea {
@@ -230,75 +166,74 @@
         }
         
         .form-helper {
-            font-size: 0.75rem;
+            font-size: 0.875rem;
             color: var(--gray-500);
             margin-top: 0.25rem;
         }
         
-        /* 数値入力 */
-        .number-input-group {
+        /* サイズ選択 */
+        .size-options {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 1rem;
         }
         
-        .number-input-wrapper {
+        .size-option {
             position: relative;
+            cursor: pointer;
         }
         
-        .number-input-label {
-            font-size: 0.75rem;
-            color: var(--gray-600);
-            margin-bottom: 0.25rem;
+        .size-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
         }
         
-        .number-input {
-            width: 100%;
-            padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+        .size-option-label {
+            display: block;
+            padding: 1rem;
             border: 2px solid var(--gray-200);
             border-radius: var(--radius);
-            font-size: 0.95rem;
+            text-align: center;
+            transition: all 0.2s;
+            background: var(--white);
         }
         
-        .number-input-suffix {
-            position: absolute;
-            right: 0.75rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--gray-500);
-            font-size: 0.875rem;
-            pointer-events: none;
+        .size-option input[type="radio"]:checked + .size-option-label {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
         }
         
         /* ボタン */
         .btn {
-            padding: 0.875rem 2rem;
+            padding: 0.75rem 1.5rem;
             border-radius: var(--radius);
             font-weight: 600;
             font-size: 1rem;
             border: none;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.025em;
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
             color: white;
-            box-shadow: var(--shadow-md);
         }
         
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
         }
         
-        .btn-primary:active {
-            transform: translateY(0);
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
         }
         
         .btn-secondary {
@@ -307,122 +242,108 @@
             border: 2px solid var(--primary);
         }
         
-        .btn-secondary:hover {
-            background: var(--primary-light);
-        }
-        
         .btn-block {
             width: 100%;
-            justify-content: center;
         }
         
-        .btn-lg {
-            padding: 1.25rem 3rem;
-            font-size: 1.125rem;
+        /* 結果表示 */
+        .result-section {
+            display: none;
         }
         
-        /* 生成ボタンエリア */
-        .generate-section {
-            background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 100%);
+        .result-section.active {
+            display: block;
+        }
+        
+        .preview-banner {
+            background: var(--gray-50);
             border-radius: var(--radius-lg);
             padding: 2rem;
-            text-align: center;
-            margin: 2rem 0;
-        }
-        
-        /* 結果表示エリア */
-        .results-section {
-            margin-top: 3rem;
-        }
-        
-        .results-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
             margin-bottom: 1.5rem;
-        }
-        
-        .results-title {
-            font-size: 1.875rem;
-            font-weight: 800;
-            color: var(--dark);
-        }
-        
-        .copy-result {
-            background: var(--white);
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow);
             position: relative;
-            transition: all 0.3s ease;
-        }
-        
-        .copy-result:hover {
-            box-shadow: var(--shadow-xl);
-            transform: translateY(-2px);
-        }
-        
-        .copy-number {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: white;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
+            min-height: 300px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            text-align: center;
+            border: 2px dashed var(--gray-300);
+        }
+        
+        .preview-banner.square {
+            aspect-ratio: 1/1;
+        }
+        
+        .preview-banner.portrait {
+            aspect-ratio: 9/16;
+        }
+        
+        .preview-banner.landscape {
+            aspect-ratio: 16/9;
+        }
+        
+        .preview-catchcopy {
+            font-size: 2rem;
             font-weight: 700;
-            margin-bottom: 1rem;
-        }
-        
-        .copy-content {
-            margin-bottom: 1rem;
-        }
-        
-        .copy-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--gray-500);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-        }
-        
-        .copy-text {
-            font-size: 1.125rem;
             color: var(--dark);
-            line-height: 1.6;
-            padding: 1rem;
-            background: var(--gray-50);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        
+        .preview-leadcopy {
+            font-size: 1.25rem;
+            color: var(--gray-700);
+            line-height: 1.4;
+        }
+        
+        .design-instruction {
+            background: var(--white);
             border-radius: var(--radius);
+            padding: 1rem;
+            margin-bottom: 1rem;
             border-left: 4px solid var(--primary);
         }
         
-        .copy-actions {
-            display: flex;
-            gap: 0.5rem;
-            justify-content: flex-end;
+        .design-instruction h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
         }
         
-        .copy-btn {
-            padding: 0.5rem 1rem;
-            background: var(--white);
-            border: 1px solid var(--gray-300);
-            border-radius: var(--radius);
+        .design-instruction p {
             color: var(--gray-700);
             font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.375rem;
+            line-height: 1.6;
         }
         
-        .copy-btn:hover {
+        .copy-variation {
             background: var(--gray-50);
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .copy-variation:hover {
             border-color: var(--primary);
-            color: var(--primary);
+            background: var(--primary-light);
+        }
+        
+        .copy-variation.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        
+        .copy-variation h5 {
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+        
+        .copy-variation p {
+            color: var(--gray-600);
+            font-size: 0.875rem;
         }
         
         /* ローディング */
@@ -439,7 +360,7 @@
         .spinner {
             width: 48px;
             height: 48px;
-            border: 4px solid var(--gray-200);
+            border: 3px solid var(--gray-200);
             border-top-color: var(--primary);
             border-radius: 50%;
             animation: spin 1s linear infinite;
@@ -448,11 +369,6 @@
         
         @keyframes spin {
             to { transform: rotate(360deg); }
-        }
-        
-        .loading-text {
-            color: var(--gray-600);
-            font-size: 1rem;
         }
         
         /* トースト */
@@ -465,11 +381,8 @@
             padding: 1rem 1.5rem;
             border-radius: var(--radius);
             box-shadow: var(--shadow-xl);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
             transform: translateX(400px);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s;
             z-index: 1000;
         }
         
@@ -477,40 +390,18 @@
             transform: translateX(0);
         }
         
-        .toast-icon {
-            font-size: 1.25rem;
+        /* エクスポートセクション */
+        .export-section {
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
         }
         
-        /* アニメーション */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        /* レスポンシブ */
-        @media (max-width: 640px) {
-            .container {
-                padding: 1rem;
-            }
-            
-            .card-body {
-                padding: 1rem;
-            }
-            
-            .btn-lg {
-                padding: 1rem 2rem;
-                font-size: 1rem;
-            }
+        .export-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
     </style>
 </head>
@@ -519,695 +410,467 @@
     <header class="header">
         <div class="header-container">
             <div class="logo">
-                <div class="logo-icon">✨</div>
-                <span>AI Copy Generator Pro</span>
+                <span>🎨</span>
+                <span>広告バナーコンテンツ生成ツール</span>
             </div>
-            <div style="display: flex; gap: 1rem; align-items: center;">
-                <button class="btn btn-secondary" onclick="fillSampleData()" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
-                    <span>📝</span>
-                    <span>サンプル入力</span>
+            <div>
+                <button class="btn btn-secondary" onclick="fillSampleData()">
+                    サンプルデータ入力
                 </button>
-                <div class="header-badge">Powered by Gemini AI</div>
             </div>
         </div>
     </header>
 
     <!-- メインコンテンツ -->
     <main class="container">
-        <form id="copyForm">
-            <div class="form-grid">
-                <!-- 左カラム -->
-                <div>
-                    <!-- 商品情報 -->
+        <div class="grid-layout">
+            <!-- 入力フォーム -->
+            <div class="card">
+                <div class="card-header">
+                    📝 バナー生成設定
+                </div>
+                <div class="card-body">
+                    <form id="bannerForm">
+                        <!-- 商品・サービス情報 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                商品・サービス名 <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" id="productName" required
+                                   placeholder="例：マイクロカプセル化レチノール美容液">
+                        </div>
+                        
+                        <!-- ターゲット -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                ターゲット <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-input" id="target" required
+                                   placeholder="例：30-40代のエイジングケアに関心の高い女性">
+                        </div>
+                        
+                        <!-- 訴求ポイント -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                訴求ポイント <span class="required">*</span>
+                            </label>
+                            <textarea class="form-textarea" id="appealPoint" required
+                                      placeholder="例：独自技術で3倍の浸透力、敏感肌でも使える低刺激設計"></textarea>
+                        </div>
+                        
+                        <!-- サイズ選択 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                バナーサイズ <span class="required">*</span>
+                            </label>
+                            <div class="size-options">
+                                <div class="size-option">
+                                    <input type="radio" name="size" id="size-square" value="square" checked>
+                                    <label for="size-square" class="size-option-label">
+                                        <div>正方形</div>
+                                        <small>1080×1080</small>
+                                    </label>
+                                </div>
+                                <div class="size-option">
+                                    <input type="radio" name="size" id="size-portrait" value="portrait">
+                                    <label for="size-portrait" class="size-option-label">
+                                        <div>縦長</div>
+                                        <small>1080×1920</small>
+                                    </label>
+                                </div>
+                                <div class="size-option">
+                                    <input type="radio" name="size" id="size-landscape" value="landscape">
+                                    <label for="size-landscape" class="size-option-label">
+                                        <div>横長</div>
+                                        <small>1200×628</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 背景イメージ -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                希望する背景イメージ <span class="optional">(任意)</span>
+                            </label>
+                            <input type="text" class="form-input" id="backgroundImage"
+                                   placeholder="例：高級感のあるゴールド系、清潔感のある白基調など">
+                        </div>
+                        
+                        <!-- デザインスタイル -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                デザインスタイル <span class="required">*</span>
+                            </label>
+                            <select class="form-select" id="designStyle" required>
+                                <option value="">選択してください</option>
+                                <option value="modern">モダン（洗練された現代的デザイン）</option>
+                                <option value="pop">ポップ（明るく楽しいデザイン）</option>
+                                <option value="elegant">エレガント（上品で高級感のあるデザイン）</option>
+                                <option value="minimal">ミニマル（シンプルで洗練されたデザイン）</option>
+                                <option value="trust">信頼感（誠実で安心感のあるデザイン）</option>
+                                <option value="impact">インパクト（目を引く強いデザイン）</option>
+                            </select>
+                        </div>
+                        
+                        <!-- 追加要望 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                追加要望 <span class="optional">(任意)</span>
+                            </label>
+                            <textarea class="form-textarea" id="additionalRequest"
+                                      placeholder="例：限定感を演出したい、CTAボタンを目立たせたい"></textarea>
+                        </div>
+                        
+                        <!-- 生成ボタン -->
+                        <button type="submit" class="btn btn-primary btn-block" id="generateBtn">
+                            <span>✨</span>
+                            <span>バナーコンテンツを生成する</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- 結果表示エリア -->
+            <div>
+                <!-- ローディング -->
+                <div class="loading" id="loading">
                     <div class="card">
-                        <div class="card-header">
-                            <h2 class="card-title">
-                                <div class="card-icon">📦</div>
-                                商品情報
-                            </h2>
-                        </div>
                         <div class="card-body">
-                            <div class="form-group">
-                                <label class="form-label">
-                                    商品名 <span class="required">*</span>
-                                </label>
-                                <input type="text" class="form-input" id="productName" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    商品カテゴリ <span class="required">*</span>
-                                </label>
-                                <select class="form-select" id="productCategory" required>
-                                    <option value="">選択してください</option>
-                                    <option value="cosmetics">化粧品・美容</option>
-                                    <option value="health">健康・サプリメント</option>
-                                    <option value="food">食品・飲料</option>
-                                    <option value="fashion">ファッション・アパレル</option>
-                                    <option value="electronics">家電・電子機器</option>
-                                    <option value="education">教育・学習</option>
-                                    <option value="service">サービス・サブスク</option>
-                                    <option value="btob">BtoB・ビジネス</option>
-                                    <option value="other">その他</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    自社商品の強み・特徴 <span class="required">*</span>
-                                </label>
-                                <textarea class="form-textarea" id="productStrength" required placeholder="例：独自の技術、特許、成分、機能など"></textarea>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    独自の価値・USP <span class="recommended">推奨</span>
-                                </label>
-                                <textarea class="form-textarea" id="productUSP" placeholder="例：他社にはない唯一無二の価値"></textarea>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- ターゲット情報 -->
-                    <div class="card" style="margin-top: 2rem;">
-                        <div class="card-header">
-                            <h2 class="card-title">
-                                <div class="card-icon">👥</div>
-                                ターゲット情報
-                            </h2>
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group">
-                                <label class="form-label">
-                                    ペルソナ <span class="required">*</span>
-                                </label>
-                                <textarea class="form-textarea" id="targetPersona" required placeholder="例：30代女性、子育て中、健康意識が高い"></textarea>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    インサイト <span class="required">*</span>
-                                </label>
-                                <textarea class="form-textarea" id="targetInsight" required placeholder="例：時間がなくても美しくありたい、家族の健康を守りたい"></textarea>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    課題が顕在化する状況 <span class="recommended">推奨</span>
-                                </label>
-                                <textarea class="form-textarea" id="targetSituation" placeholder="例：朝の準備時、買い物中、SNSを見ている時"></textarea>
-                            </div>
+                            <div class="spinner"></div>
+                            <p>AIがバナーコンテンツを生成中...</p>
                         </div>
                     </div>
                 </div>
                 
-                <!-- 右カラム -->
-                <div>
-                    <!-- 訴求情報 -->
+                <!-- 結果 -->
+                <div class="result-section" id="resultSection">
+                    <!-- プレビュー -->
                     <div class="card">
                         <div class="card-header">
-                            <h2 class="card-title">
-                                <div class="card-icon">💬</div>
-                                訴求情報
-                            </h2>
+                            👁️ バナープレビュー
                         </div>
                         <div class="card-body">
-                            <div class="form-group">
-                                <label class="form-label">
-                                    メイン訴求軸 <span class="required">*</span>
-                                </label>
-                                <input type="text" class="form-input" id="mainAppealAxis" required placeholder="例：効果実感、価格、利便性">
+                            <div class="preview-banner" id="previewBanner">
+                                <div class="preview-catchcopy" id="previewCatchcopy">
+                                    <!-- キャッチコピーがここに表示 -->
+                                </div>
+                                <div class="preview-leadcopy" id="previewLeadcopy">
+                                    <!-- リードコピーがここに表示 -->
+                                </div>
                             </div>
                             
-                            <div class="form-group">
-                                <label class="form-label">
-                                    メイン訴求内容 <span class="required">*</span>
-                                </label>
-                                <textarea class="form-textarea" id="mainAppealContent" required placeholder="例：1週間で効果を実感、業界最安値"></textarea>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    サブ訴求軸 <span class="recommended">推奨</span>
-                                </label>
-                                <input type="text" class="form-input" id="subAppealAxis" placeholder="例：安全性、実績">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    サブ訴求内容 <span class="recommended">推奨</span>
-                                </label>
-                                <textarea class="form-textarea" id="subAppealContent" placeholder="例：医師監修、累計100万個突破"></textarea>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    コンセプト <span class="recommended">推奨</span>
-                                </label>
-                                <textarea class="form-textarea" id="concept" placeholder="例：毎日を輝かせる、あなたのパートナー"></textarea>
+                            <div class="design-instruction">
+                                <h4>🎨 デザイン指示書</h4>
+                                <p id="designInstruction">
+                                    <!-- デザイン指示がここに表示 -->
+                                </p>
                             </div>
                         </div>
                     </div>
                     
-                    <!-- アウトプット設定 -->
+                    <!-- コピーバリエーション -->
                     <div class="card" style="margin-top: 2rem;">
                         <div class="card-header">
-                            <h2 class="card-title">
-                                <div class="card-icon">⚙️</div>
-                                アウトプット設定
-                            </h2>
+                            📝 コピーバリエーション
+                        </div>
+                        <div class="card-body" id="copyVariations">
+                            <!-- バリエーションがここに表示 -->
+                        </div>
+                    </div>
+                    
+                    <!-- エクスポート -->
+                    <div class="card" style="margin-top: 2rem;">
+                        <div class="card-header">
+                            💾 エクスポート
                         </div>
                         <div class="card-body">
-                            <div class="form-group">
-                                <label class="form-label">
-                                    プラットフォーム <span class="recommended">推奨</span>
-                                </label>
-                                <select class="form-select" id="platform">
-                                    <option value="">選択してください</option>
-                                    <option value="google">Google広告</option>
-                                    <option value="facebook">Facebook/Instagram</option>
-                                    <option value="yahoo">Yahoo!広告</option>
-                                    <option value="line">LINE広告</option>
-                                    <option value="twitter">X(Twitter)広告</option>
-                                    <option value="tiktok">TikTok広告</option>
-                                    <option value="lp">ランディングページ</option>
-                                    <option value="banner">バナー広告</option>
-                                    <option value="email">メール</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    目的 <span class="recommended">推奨</span>
-                                </label>
-                                <select class="form-select" id="purpose">
-                                    <option value="">選択してください</option>
-                                    <option value="conversion">コンバージョン獲得</option>
-                                    <option value="awareness">認知拡大</option>
-                                    <option value="consideration">検討促進</option>
-                                    <option value="retention">リテンション</option>
-                                    <option value="branding">ブランディング</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    要望 <span class="recommended">推奨</span>
-                                </label>
-                                <textarea class="form-textarea" id="request" placeholder="例：若い世代に響く表現、信頼感を重視"></textarea>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">
-                                    必要パターン数 <span class="required">*</span>
-                                </label>
-                                <input type="number" class="form-input" id="patternCount" min="1" max="10" value="3" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">文字数設定</label>
-                                <div class="number-input-group">
-                                    <div class="number-input-wrapper">
-                                        <div class="number-input-label">
-                                            キャッチコピー <span class="required">*</span>
-                                        </div>
-                                        <input type="number" class="number-input" id="catchCopyLength" value="30" min="10" max="100" required>
-                                        <span class="number-input-suffix">文字</span>
-                                    </div>
-                                    
-                                    <div class="number-input-wrapper">
-                                        <div class="number-input-label">
-                                            ボディコピー <span class="optional">任意</span>
-                                        </div>
-                                        <input type="number" class="number-input" id="bodyCopyLength" value="80" min="20" max="200">
-                                        <span class="number-input-suffix">文字</span>
-                                    </div>
-                                    
-                                    <div class="number-input-wrapper">
-                                        <div class="number-input-label">
-                                            CTA <span class="optional">任意</span>
-                                        </div>
-                                        <input type="number" class="number-input" id="ctaLength" value="15" min="5" max="50">
-                                        <span class="number-input-suffix">文字</span>
-                                    </div>
+                            <div class="export-section">
+                                <p style="margin-bottom: 1rem;">生成されたコンテンツを活用してバナーを作成してください</p>
+                                <div class="export-buttons">
+                                    <button class="btn btn-secondary" onclick="copyToClipboard()">
+                                        📋 コピーをクリップボードにコピー
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="downloadAsText()">
+                                        📄 テキストファイルでダウンロード
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="regenerate()">
+                                        🔄 再生成
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <!-- 生成ボタン -->
-            <div class="generate-section">
-                <button type="submit" class="btn btn-primary btn-lg" id="generateBtn">
-                    <span>✨</span>
-                    <span>AIコピーを生成</span>
-                </button>
-                <p class="form-helper" style="margin-top: 1rem;">Gemini AIが最適な広告コピーを生成します</p>
-                <p class="form-helper" style="margin-top: 0.5rem; color: var(--gray-500); font-size: 0.75rem;">
-                    ※ 必須項目（<span style="color: var(--danger);">*</span>）をすべて入力してください
-                </p>
-                <div id="errorMessage" style="margin-top: 1rem; padding: 1rem; background: var(--danger); color: white; border-radius: var(--radius); display: none;">
-                    <strong>エラー:</strong> <span id="errorText"></span>
-                </div>
-            </div>
-        </form>
-        
-        <!-- ローディング -->
-        <div class="loading" id="loading">
-            <div class="spinner"></div>
-            <p class="loading-text">AIが最適なコピーを生成中...</p>
-        </div>
-        
-        <!-- 結果表示エリア -->
-        <div class="results-section" id="resultsSection" style="display: none;">
-            <div class="results-header">
-                <h2 class="results-title">生成されたコピー</h2>
-                <button class="btn btn-secondary" onclick="copyAll()">
-                    <span>📋</span>
-                    <span>すべてコピー</span>
-                </button>
-            </div>
-            <div id="resultsContainer"></div>
         </div>
     </main>
     
     <!-- トースト -->
     <div class="toast" id="toast">
-        <span class="toast-icon">✓</span>
-        <span class="toast-message"></span>
+        <span id="toastMessage"></span>
     </div>
     
     <script>
-        // Gemini API設定
-        const GEMINI_API_KEY = 'AIzaSyCn7c0_lUZFyCIt5al2o13ZiecfwV9NOeI';
-        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`;
+        // GAS Proxy URL
+        const GAS_PROXY_URL = 'https://script.google.com/macros/s/AKfycbyzvQeN_uI-DiqynipRE1pem7fJRF_rvt30JHsuAuLH1-k-MDKkotVpukRAsW0lEEGa/exec';
         
-        // ページ読み込み時の初期化
-        document.addEventListener('DOMContentLoaded', () => {
-            console.log('アプリケーション初期化完了');
-            
-            // フォームの存在確認
-            const form = document.getElementById('copyForm');
-            if (!form) {
-                console.error('フォームが見つかりません');
-                return;
-            }
-            
-            // 生成ボタンの存在確認
-            const btn = document.getElementById('generateBtn');
-            if (btn) {
-                console.log('生成ボタン検出完了');
-            } else {
-                console.error('生成ボタンが見つかりません');
-            }
-        });
+        // 現在の生成結果を保存
+        let currentResult = null;
+        let selectedVariation = 0;
         
-        // サンプルデータ入力関数
+        // サンプルデータ入力
         function fillSampleData() {
-            console.log('サンプルデータ入力開始');
-            
-            // 商品情報
-            document.getElementById('productName').value = 'スマートモップ Pro';
-            document.getElementById('productCategory').value = 'electronics';
-            document.getElementById('productStrength').value = '独自のマイクロファイバー技術により、99.9%の除菌効果を実現。水洗い可能で繰り返し使える経済的な設計。';
-            document.getElementById('productUSP').value = '業界初のAI搭載で汚れを自動検知。特許取得済みの独自構造により、従来品の3倍の吸着力を実現。';
-            
-            // ターゲット情報
-            document.getElementById('targetPersona').value = '30-40代の共働き主婦。仕事と家事の両立で忙しく、効率的な家事を重視している。';
-            document.getElementById('targetInsight').value = '限られた時間で家族の健康を守りたい。掃除の時間を短縮して、家族との時間を大切にしたい。';
-            document.getElementById('targetSituation').value = '朝の忙しい時間、週末の掃除時間、子供がこぼした時など';
-            
-            // 訴求情報
-            document.getElementById('mainAppealAxis').value = '時短効果';
-            document.getElementById('mainAppealContent').value = '従来の半分の時間で、2倍キレイに。忙しいあなたの味方です。';
-            document.getElementById('subAppealAxis').value = '安全性';
-            document.getElementById('subAppealContent').value = '化学薬品不使用で、お子様やペットがいても安心';
-            document.getElementById('concept').value = '家族の健康を守る、掃除習慣作りのパートナー';
-            
-            // アウトプット設定
-            document.getElementById('platform').value = 'facebook';
-            document.getElementById('purpose').value = 'conversion';
-            document.getElementById('request').value = '共感を呼ぶ、親しみやすい表現で';
+            document.getElementById('productName').value = 'マイクロカプセル化レチノール美容液';
+            document.getElementById('target').value = '30-40代のエイジングケアに関心の高い女性';
+            document.getElementById('appealPoint').value = '独自のマイクロカプセル技術で3倍の浸透力を実現。敏感肌でも使える低刺激設計で、医学的根拠に基づく安心処方';
+            document.getElementById('backgroundImage').value = '高級感のあるゴールド系グラデーション';
+            document.getElementById('designStyle').value = 'elegant';
+            document.getElementById('additionalRequest').value = '30日間返金保証をアピールしたい';
             
             showToast('サンプルデータを入力しました');
         }
         
-        // フォーム送信処理
-        document.getElementById('copyForm').addEventListener('submit', async (e) => {
+        // フォーム送信
+        document.getElementById('bannerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            console.log('フォーム送信開始');
             
-            // 必須フィールドの検証
-            const requiredFields = [
-                'productName', 'productCategory', 'productStrength',
-                'targetPersona', 'targetInsight',
-                'mainAppealAxis', 'mainAppealContent',
-                'patternCount', 'catchCopyLength'
-            ];
-            
-            let hasError = false;
-            for (const fieldId of requiredFields) {
-                const field = document.getElementById(fieldId);
-                if (!field || !field.value) {
-                    console.error(`必須フィールドが未入力: ${fieldId}`);
-                    hasError = true;
-                    if (field) {
-                        field.style.borderColor = 'var(--danger)';
-                        setTimeout(() => {
-                            field.style.borderColor = '';
-                        }, 3000);
-                    }
-                }
-            }
-            
-            if (hasError) {
-                showToast('必須項目をすべて入力してください', 'warning');
-                return;
-            }
-            
-            // フォームデータの取得
             const formData = {
-                product: {
-                    name: document.getElementById('productName').value,
-                    category: document.getElementById('productCategory').value,
-                    strength: document.getElementById('productStrength').value,
-                    usp: document.getElementById('productUSP').value
-                },
-                target: {
-                    persona: document.getElementById('targetPersona').value,
-                    insight: document.getElementById('targetInsight').value,
-                    situation: document.getElementById('targetSituation').value
-                },
-                appeal: {
-                    mainAxis: document.getElementById('mainAppealAxis').value,
-                    mainContent: document.getElementById('mainAppealContent').value,
-                    subAxis: document.getElementById('subAppealAxis').value,
-                    subContent: document.getElementById('subAppealContent').value,
-                    concept: document.getElementById('concept').value
-                },
-                output: {
-                    platform: document.getElementById('platform').value,
-                    purpose: document.getElementById('purpose').value,
-                    request: document.getElementById('request').value,
-                    patternCount: parseInt(document.getElementById('patternCount').value),
-                    catchCopyLength: parseInt(document.getElementById('catchCopyLength').value),
-                    bodyCopyLength: document.getElementById('bodyCopyLength').value ? parseInt(document.getElementById('bodyCopyLength').value) : null,
-                    ctaLength: document.getElementById('ctaLength').value ? parseInt(document.getElementById('ctaLength').value) : null
-                }
+                productName: document.getElementById('productName').value,
+                target: document.getElementById('target').value,
+                appealPoint: document.getElementById('appealPoint').value,
+                size: document.querySelector('input[name="size"]:checked').value,
+                backgroundImage: document.getElementById('backgroundImage').value,
+                designStyle: document.getElementById('designStyle').value,
+                additionalRequest: document.getElementById('additionalRequest').value
             };
             
-            console.log('フォームデータ:', formData);
+            await generateBannerContent(formData);
+        });
+        
+        // バナーコンテンツ生成
+        async function generateBannerContent(formData) {
+            const generateBtn = document.getElementById('generateBtn');
+            const loading = document.getElementById('loading');
+            const resultSection = document.getElementById('resultSection');
             
-            // ローディング表示
-            document.getElementById('loading').classList.add('active');
-            document.getElementById('resultsSection').style.display = 'none';
+            // UI更新
+            generateBtn.disabled = true;
+            loading.classList.add('active');
+            resultSection.classList.remove('active');
             
-            // すぐにサンプル結果を表示（API呼び出しはスキップ）
-            setTimeout(() => {
-                displaySampleResults(formData);
-                document.getElementById('loading').classList.remove('active');
-            }, 2000);
+            // サイズ情報
+            const sizeInfo = {
+                square: '正方形（1080×1080）Instagram投稿向け',
+                portrait: '縦長（1080×1920）Instagramストーリー向け',
+                landscape: '横長（1200×628）Facebook/Twitter向け'
+            };
             
-            /* 
-            // Gemini API呼び出し（CORSエラー回避のため一時的にコメントアウト）
+            // プロンプト作成
+            const prompt = `
+以下の情報から、効果的な広告バナーのコンテンツを生成してください。
+
+【商品情報】
+商品名: ${formData.productName}
+ターゲット: ${formData.target}
+訴求ポイント: ${formData.appealPoint}
+
+【デザイン要件】
+サイズ: ${sizeInfo[formData.size]}
+背景イメージ: ${formData.backgroundImage || '指定なし'}
+デザインスタイル: ${formData.designStyle}
+追加要望: ${formData.additionalRequest || 'なし'}
+
+【生成指示】
+1. キャッチコピー案を5つ（各15文字以内、インパクト重視）
+2. 各キャッチコピーに対するリードコピー（各20文字以内、説明的）
+3. デザイン指示書（色、フォント、レイアウト、装飾要素など）
+4. 各コピー案の狙いと期待効果
+
+【出力形式】JSON
+{
+  "variations": [
+    {
+      "catchCopy": "キャッチコピー",
+      "leadCopy": "リードコピー",
+      "concept": "狙いと期待効果"
+    }
+  ],
+  "designInstruction": {
+    "colors": "使用する色の指定",
+    "fonts": "フォントの指定",
+    "layout": "レイアウトの指定",
+    "decoration": "装飾要素の指定",
+    "atmosphere": "全体の雰囲気"
+  }
+}`;
+            
             try {
-                const prompt = createPrompt(formData);
-                console.log('生成されたプロンプト:', prompt);
-                
-                const response = await fetch(GEMINI_API_URL, {
+                const response = await fetch(GAS_PROXY_URL, {
                     method: 'POST',
+                    mode: 'cors',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'text/plain'
                     },
-                    body: JSON.stringify({
-                        contents: [{
-                            parts: [{
-                                text: prompt
-                            }]
-                        }],
-                        generationConfig: {
-                            temperature: 0.8,
-                            topK: 40,
-                            topP: 0.95,
-                            maxOutputTokens: 2048
-                        }
-                    })
+                    body: JSON.stringify({ prompt: prompt })
                 });
                 
-                console.log('APIレスポンスステータス:', response.status);
-                
                 if (!response.ok) {
-                    const errorData = await response.text();
-                    console.error('APIエラー詳細:', errorData);
                     throw new Error(`API request failed: ${response.status}`);
                 }
                 
-                const data = await response.json();
-                console.log('APIレスポンスデータ:', data);
+                const result = await response.json();
                 
-                const generatedText = data.candidates[0].content.parts[0].text;
-                displayResults(generatedText, formData.output.patternCount);
-                showToast('コピーの生成が完了しました！');
+                if (!result.success) {
+                    throw new Error(result.error || 'API error');
+                }
+                
+                const resultText = result.data.candidates[0].content.parts[0].text;
+                const jsonStr = resultText.replace(/```json\n?|\n?```/g, '').trim();
+                const data = JSON.parse(jsonStr);
+                
+                // 結果を保存
+                currentResult = data;
+                
+                // 結果を表示
+                displayResults(data, formData.size);
+                
+                loading.classList.remove('active');
+                resultSection.classList.add('active');
+                showToast('バナーコンテンツを生成しました！');
                 
             } catch (error) {
-                console.error('エラー発生:', error);
-                showToast('API接続エラーのため、サンプルを表示します', 'warning');
-                displaySampleResults(formData);
+                console.error('生成エラー:', error);
+                loading.classList.remove('active');
+                showToast('生成に失敗しました。もう一度お試しください。');
             } finally {
-                document.getElementById('loading').classList.remove('active');
+                generateBtn.disabled = false;
             }
-            */
-        });
-        
-        // プロンプト生成関数
-        function createPrompt(data) {
-            let prompt = `プロの広告コピーライターとして、以下の情報を基に効果的な広告コピーを${data.output.patternCount}パターン生成してください。
-
-【商品情報】
-- 商品名: ${data.product.name}
-- カテゴリ: ${data.product.category}
-- 強み・特徴: ${data.product.strength}
-${data.product.usp ? `- USP: ${data.product.usp}` : ''}
-
-【ターゲット情報】
-- ペルソナ: ${data.target.persona}
-- インサイト: ${data.target.insight}
-${data.target.situation ? `- 課題が顕在化する状況: ${data.target.situation}` : ''}
-
-【訴求情報】
-- メイン訴求軸: ${data.appeal.mainAxis}
-- メイン訴求内容: ${data.appeal.mainContent}
-${data.appeal.subAxis ? `- サブ訴求軸: ${data.appeal.subAxis}` : ''}
-${data.appeal.subContent ? `- サブ訴求内容: ${data.appeal.subContent}` : ''}
-${data.appeal.concept ? `- コンセプト: ${data.appeal.concept}` : ''}
-
-【出力要件】
-${data.output.platform ? `- プラットフォーム: ${data.output.platform}` : ''}
-${data.output.purpose ? `- 目的: ${data.output.purpose}` : ''}
-${data.output.request ? `- 要望: ${data.output.request}` : ''}
-- キャッチコピー文字数: 約${data.output.catchCopyLength}文字
-${data.output.bodyCopyLength ? `- ボディコピー文字数: 約${data.output.bodyCopyLength}文字` : ''}
-${data.output.ctaLength ? `- CTA文字数: 約${data.output.ctaLength}文字` : ''}
-
-【出力形式】
-各パターンは以下の形式で出力してください：
-
-パターン[番号]:
-キャッチコピー: [キャッチコピー]
-${data.output.bodyCopyLength ? 'ボディコピー: [ボディコピー]' : ''}
-${data.output.ctaLength ? 'CTA: [CTA文言]' : ''}
-
-訴求のポイントを変えて、ターゲットの心に響く多様なパターンを生成してください。`;
-            
-            return prompt;
         }
         
-        // 結果表示関数
-        function displayResults(text, patternCount) {
-            const container = document.getElementById('resultsContainer');
-            container.innerHTML = '';
+        // 結果表示
+        function displayResults(data, size) {
+            // プレビューのサイズクラスを設定
+            const previewBanner = document.getElementById('previewBanner');
+            previewBanner.className = `preview-banner ${size}`;
             
-            // テキストをパターンごとに分割
-            const patterns = text.split(/パターン\d+:/i).filter(p => p.trim());
+            // 最初のバリエーションを表示
+            if (data.variations && data.variations.length > 0) {
+                updatePreview(data.variations[0]);
+            }
             
-            patterns.forEach((pattern, index) => {
-                if (index >= patternCount) return;
-                
-                const lines = pattern.trim().split('\n');
-                const copyData = {
-                    catchCopy: '',
-                    bodyCopy: '',
-                    cta: ''
-                };
-                
-                lines.forEach(line => {
-                    if (line.includes('キャッチコピー:')) {
-                        copyData.catchCopy = line.replace(/キャッチコピー:/i, '').trim();
-                    } else if (line.includes('ボディコピー:') || line.includes('ボディーコピー:')) {
-                        copyData.bodyCopy = line.replace(/ボディ[ーィ]?コピー:/i, '').trim();
-                    } else if (line.includes('CTA:')) {
-                        copyData.cta = line.replace(/CTA:/i, '').trim();
-                    }
-                });
-                
-                const resultDiv = document.createElement('div');
-                resultDiv.className = 'copy-result fade-in';
-                resultDiv.innerHTML = `
-                    <div class="copy-number">${index + 1}</div>
-                    ${copyData.catchCopy ? `
-                    <div class="copy-content">
-                        <div class="copy-label">キャッチコピー</div>
-                        <div class="copy-text">${copyData.catchCopy}</div>
-                    </div>
-                    ` : ''}
-                    ${copyData.bodyCopy ? `
-                    <div class="copy-content">
-                        <div class="copy-label">ボディコピー</div>
-                        <div class="copy-text">${copyData.bodyCopy}</div>
-                    </div>
-                    ` : ''}
-                    ${copyData.cta ? `
-                    <div class="copy-content">
-                        <div class="copy-label">CTA</div>
-                        <div class="copy-text">${copyData.cta}</div>
-                    </div>
-                    ` : ''}
-                    <div class="copy-actions">
-                        <button class="copy-btn" onclick="copyText(this, '${escapeQuotes(copyData.catchCopy + (copyData.bodyCopy ? '\n' + copyData.bodyCopy : '') + (copyData.cta ? '\n' + copyData.cta : ''))}')">
-                            <span>📋</span>
-                            <span>コピー</span>
-                        </button>
-                    </div>
+            // デザイン指示書を表示
+            if (data.designInstruction) {
+                const instruction = data.designInstruction;
+                document.getElementById('designInstruction').innerHTML = `
+                    <strong>色：</strong>${instruction.colors}<br>
+                    <strong>フォント：</strong>${instruction.fonts}<br>
+                    <strong>レイアウト：</strong>${instruction.layout}<br>
+                    <strong>装飾：</strong>${instruction.decoration}<br>
+                    <strong>雰囲気：</strong>${instruction.atmosphere}
                 `;
-                container.appendChild(resultDiv);
-            });
+            }
             
-            document.getElementById('resultsSection').style.display = 'block';
-            showToast('コピーの生成が完了しました！');
+            // バリエーションを表示
+            const variationsContainer = document.getElementById('copyVariations');
+            variationsContainer.innerHTML = '';
+            
+            data.variations.forEach((variation, index) => {
+                const variationDiv = document.createElement('div');
+                variationDiv.className = `copy-variation ${index === 0 ? 'selected' : ''}`;
+                variationDiv.innerHTML = `
+                    <h5>パターン${index + 1}：${variation.catchCopy}</h5>
+                    <p style="margin: 0.5rem 0;">リード：${variation.leadCopy}</p>
+                    <p style="color: var(--gray-500); font-size: 0.75rem;">
+                        ${variation.concept}
+                    </p>
+                `;
+                variationDiv.onclick = () => selectVariation(index);
+                variationsContainer.appendChild(variationDiv);
+            });
         }
         
-        // サンプル結果表示（エラー時のフォールバック）
-        function displaySampleResults(formData) {
-            const samplePatterns = [
-                {
-                    catchCopy: `忙しいママの味方！${formData.product.name}で毎日の掃除が驚くほどラクに`,
-                    bodyCopy: formData.output.bodyCopyLength ? `${formData.appeal.mainContent} ${formData.product.strength.substring(0, 50)}...今なら特別価格でご提供中。` : '',
-                    cta: formData.output.ctaLength ? '今すぐ詳細を見る' : ''
-                },
-                {
-                    catchCopy: `【${formData.appeal.mainAxis}】プロも認める${formData.product.name}の実力`,
-                    bodyCopy: formData.output.bodyCopyLength ? `${formData.appeal.concept} あなたの家族の健康と時間を守る、新しい掃除習慣をはじめませんか？` : '',
-                    cta: formData.output.ctaLength ? '無料お試しはこちら' : ''
-                },
-                {
-                    catchCopy: `もう掃除で悩まない。${formData.product.name}が選ばれる3つの理由`,
-                    bodyCopy: formData.output.bodyCopyLength ? `①${formData.appeal.mainAxis} ②${formData.appeal.subAxis || '高い信頼性'} ③特許技術による確かな効果。今だけ限定キャンペーン実施中！` : '',
-                    cta: formData.output.ctaLength ? '特別価格を確認' : ''
-                },
-                {
-                    catchCopy: `「まさかこんなに違うなんて...」${formData.product.name}利用者の92%が効果を実感`,
-                    bodyCopy: formData.output.bodyCopyLength ? `${formData.target.insight} そんなあなたの願いを叶える、革新的な掃除アイテムです。` : '',
-                    cta: formData.output.ctaLength ? 'お客様の声を見る' : ''
-                },
-                {
-                    catchCopy: `時短×清潔×経済的。${formData.product.name}で理想の掃除習慣を`,
-                    bodyCopy: formData.output.bodyCopyLength ? `${formData.product.usp || formData.product.strength.substring(0, 60)}... 今なら30日間返金保証付き。` : '',
-                    cta: formData.output.ctaLength ? 'リスクなしで試す' : ''
+        // プレビュー更新
+        function updatePreview(variation) {
+            document.getElementById('previewCatchcopy').textContent = variation.catchCopy;
+            document.getElementById('previewLeadcopy').textContent = variation.leadCopy;
+        }
+        
+        // バリエーション選択
+        function selectVariation(index) {
+            selectedVariation = index;
+            
+            // 選択状態を更新
+            document.querySelectorAll('.copy-variation').forEach((el, i) => {
+                if (i === index) {
+                    el.classList.add('selected');
+                } else {
+                    el.classList.remove('selected');
                 }
-            ];
+            });
             
-            const container = document.getElementById('resultsContainer');
-            container.innerHTML = '';
-            
-            for (let i = 0; i < Math.min(formData.output.patternCount, samplePatterns.length); i++) {
-                const pattern = samplePatterns[i];
-                const resultDiv = document.createElement('div');
-                resultDiv.className = 'copy-result fade-in';
-                resultDiv.innerHTML = `
-                    <div class="copy-number">${i + 1}</div>
-                    <div class="copy-content">
-                        <div class="copy-label">キャッチコピー</div>
-                        <div class="copy-text">${pattern.catchCopy}</div>
-                    </div>
-                    ${pattern.bodyCopy ? `
-                    <div class="copy-content">
-                        <div class="copy-label">ボディコピー</div>
-                        <div class="copy-text">${pattern.bodyCopy}</div>
-                    </div>
-                    ` : ''}
-                    ${pattern.cta ? `
-                    <div class="copy-content">
-                        <div class="copy-label">CTA</div>
-                        <div class="copy-text">${pattern.cta}</div>
-                    </div>
-                    ` : ''}
-                    <div class="copy-actions">
-                        <button class="copy-btn" onclick="copyText(this, '${escapeQuotes(pattern.catchCopy + (pattern.bodyCopy ? '\n' + pattern.bodyCopy : '') + (pattern.cta ? '\n' + pattern.cta : ''))}')">
-                            <span>📋</span>
-                            <span>コピー</span>
-                        </button>
-                    </div>
-                `;
-                container.appendChild(resultDiv);
+            // プレビューを更新
+            if (currentResult && currentResult.variations[index]) {
+                updatePreview(currentResult.variations[index]);
             }
-            
-            document.getElementById('resultsSection').style.display = 'block';
-            showToast('AIによるコピー生成が完了しました！');
         }
         
-        // テキストコピー関数
-        function copyText(button, text) {
+        // クリップボードにコピー
+        function copyToClipboard() {
+            if (!currentResult) return;
+            
+            const variation = currentResult.variations[selectedVariation];
+            const text = `【キャッチコピー】\n${variation.catchCopy}\n\n【リードコピー】\n${variation.leadCopy}\n\n【デザイン指示】\n${JSON.stringify(currentResult.designInstruction, null, 2)}`;
+            
             navigator.clipboard.writeText(text).then(() => {
-                const originalText = button.innerHTML;
-                button.innerHTML = '<span>✓</span><span>コピー済み</span>';
-                setTimeout(() => {
-                    button.innerHTML = originalText;
-                }, 2000);
+                showToast('クリップボードにコピーしました');
             });
         }
         
-        // すべてコピー関数
-        function copyAll() {
-            const results = document.querySelectorAll('.copy-text');
-            let allText = '';
-            results.forEach((result, index) => {
-                if (index > 0 && index % 3 === 0) allText += '\n---\n';
-                allText += result.textContent + '\n';
+        // テキストファイルダウンロード
+        function downloadAsText() {
+            if (!currentResult) return;
+            
+            let text = '=== 広告バナーコンテンツ ===\n\n';
+            
+            currentResult.variations.forEach((variation, index) => {
+                text += `【パターン${index + 1}】\n`;
+                text += `キャッチコピー: ${variation.catchCopy}\n`;
+                text += `リードコピー: ${variation.leadCopy}\n`;
+                text += `コンセプト: ${variation.concept}\n\n`;
             });
             
-            navigator.clipboard.writeText(allText).then(() => {
-                showToast('すべてのコピーをクリップボードにコピーしました');
-            });
+            text += '\n【デザイン指示書】\n';
+            text += `色: ${currentResult.designInstruction.colors}\n`;
+            text += `フォント: ${currentResult.designInstruction.fonts}\n`;
+            text += `レイアウト: ${currentResult.designInstruction.layout}\n`;
+            text += `装飾: ${currentResult.designInstruction.decoration}\n`;
+            text += `雰囲気: ${currentResult.designInstruction.atmosphere}\n`;
+            
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `banner_content_${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('ファイルをダウンロードしました');
         }
         
-        // エスケープ関数
-        function escapeQuotes(text) {
-            return text.replace(/'/g, "\\'").replace(/"/g, '\\"');
+        // 再生成
+        function regenerate() {
+            document.getElementById('bannerForm').dispatchEvent(new Event('submit'));
         }
         
-        // エラーメッセージ表示関数
-        function showError(message) {
-            const errorDiv = document.getElementById('errorMessage');
-            const errorText = document.getElementById('errorText');
-            if (errorDiv && errorText) {
-                errorText.textContent = message;
-                errorDiv.style.display = 'block';
-                setTimeout(() => {
-                    errorDiv.style.display = 'none';
-                }, 5000);
-            }
-        }
-        
-        // トースト表示関数
-        function showToast(message, type = 'success') {
+        // トースト表示
+        function showToast(message) {
             const toast = document.getElementById('toast');
-            const messageEl = toast.querySelector('.toast-message');
-            const iconEl = toast.querySelector('.toast-icon');
+            const toastMessage = document.getElementById('toastMessage');
             
-            messageEl.textContent = message;
-            iconEl.textContent = type === 'warning' ? '⚠️' : '✓';
-            
+            toastMessage.textContent = message;
             toast.classList.add('show');
             
             setTimeout(() => {
